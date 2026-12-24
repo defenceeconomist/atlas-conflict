@@ -1,10 +1,10 @@
 # World Conflict Map
 
-The map is served at `http://luke-mac-mini.local/defence-atlas/conflict/`. Find it in Defence Atlas or under **Evidence and evaluation** in the Defence Economics Observatory. The browser loads only the local static assets.
+The map is served at `https://defenceeconomist.github.io/atlas-conflict/`. Find it in Defence Atlas. The browser loads only the local static assets.
 
 ## Preview and test
 
-Run `python3 -m http.server 8080 --directory site` and open `http://localhost:8080/`. Run `node --test tests/*.test.mjs` for the data checks. Use the Mac Mini portal to verify the same-origin Observatory links.
+Run `python3 -m http.server 8080 --directory site` and open `http://localhost:8080/`. Run `node --test tests/*.test.mjs` for the data checks. Use the public map to verify the same-origin Observatory links.
 
 ## Refresh the annual release
 
@@ -22,8 +22,6 @@ The importer checks the release identity, source estimates, crosswalk, and uniqu
 
 Update the citation in `site/index.html` and the release assertions in `tests/model.test.mjs`. Reconcile the latest totals directly against the release CSV and verify the year selector and changed geography before replacing the served snapshot.
 
-## Portal
+## Publishing
 
-The Observatory copies this module’s `site/` to `/atlas/conflict/`. For the local Atlas preview, run `docker compose up -d --build --wait hub` from the local Defence Atlas project after refreshing the map. The portal redirects the old `/conflict-map/` address to this module.
-
-Leaflet 1.9.4 is bundled with its license in `site/assets/`.
+[Defence Atlas](https://defenceeconomist.github.io/atlas/) links to this map at `/atlas-conflict/` on GitHub Pages and the Mac mini. Pushing to main deploys only `site/`. The map includes its navigation and Leaflet 1.9.4 with its licence. Keep the navigation in sync with the Atlas hub.
